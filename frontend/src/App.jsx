@@ -1,15 +1,13 @@
-// src/App.jsx
 import React, { useState } from 'react';
 import LoginPage from './pages/LoginPage';
 import Dashboard from './pages/dashboard';
-import './styles.module.css'; // Import global CSS modules for Webpack/Vite
+import './styles.module.css';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userRole, setUserRole] = useState(null);
 
   const handleLogin = (role) => {
-    // FIX: Ensures state changes to trigger Dashboard render
     setIsLoggedIn(true);
     setUserRole(role);
   };
@@ -19,9 +17,7 @@ function App() {
     setUserRole(null);
   };
 
-  if (!isLoggedIn) {
-    return <LoginPage onLogin={handleLogin} />;
-  }
+  if (!isLoggedIn) return <LoginPage onLogin={handleLogin} />;
 
   return <Dashboard onLogout={handleLogout} userRole={userRole} />;
 }
